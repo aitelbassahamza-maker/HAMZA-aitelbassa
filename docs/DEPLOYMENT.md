@@ -55,4 +55,4 @@ npm run make-admin -- your@address
 - **Advertising**: the platform prepares plans and estimates. It does not launch campaigns.
 - **Request limits** for sign-in and contact are held in the memory of each server. With several servers, move them to a shared store (`src/lib/rate-limit.ts`).
 - **Backups**: check that daily backups are on in your Supabase plan. Files in storage are not part of database backups.
-- **A public demo**: set `DEMO_MODE=true` and no Supabase value. Its data is lost whenever the host resets the disk.
+- **A public demo**: set `DEMO_MODE=true` and no Supabase value. Its data is lost whenever the host resets the disk. `render.yaml` does this on Render's free plan: open https://render.com/deploy?repo=https://github.com/aitelbassahamza-maker/HAMZA-aitelbassa and approve. Anyone with the address can enter the sample accounts, administrator included, so put no real client data in it.

@@ -46,6 +46,7 @@
     "lint": "eslint .",
     "test": "vitest run",
     "test:e2e": "playwright test",
+    "demo:prepare": "tsx scripts/prepare-demo.mts",
     "db:migrate": "tsx scripts/migrate.mts",
     "make-admin": "tsx scripts/make-admin.mts"
   }

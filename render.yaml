@@ -1,0 +1,21 @@
+# Public demo on Render: embedded database, sample accounts, prepared texts. No secret is needed.
+# Data returns to the samples whenever the free server restarts.
+services:
+  - type: web
+    name: coop-digital-boost-demo
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm ci --include=dev && npm run build && npm run demo:prepare
+    # The free server has 512 MB of memory: small heap, and no optimising compiler for the embedded database
+    startCommand: node --max-old-space-size=200 --liftoff-only node_modules/next/dist/bin/next start
+    healthCheckPath: /fr
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DEMO_MODE
+        value: "true"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: NEXT_TELEMETRY_DISABLED
+        value: "1"

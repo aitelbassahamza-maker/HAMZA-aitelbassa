@@ -1,12 +1,15 @@
 import 'server-only';
 
+/** Render gives its own address in RENDER_EXTERNAL_URL, so a demo there needs no setting. */
+const siteUrl = (process.env.SITE_URL || process.env.RENDER_EXTERNAL_URL || 'http://localhost:3000').replace(/\/$/, '');
+
 /** Which services are connected. Everything else reads these flags instead of process.env. */
 export const env = {
   supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL ?? '',
   supabaseKey: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? '',
   supabaseSecret: process.env.SUPABASE_SECRET_KEY ?? '',
   databaseUrl: process.env.DATABASE_URL ?? '',
-  siteUrl: (process.env.SITE_URL ?? 'http://localhost:3000').replace(/\/$/, ''),
+  siteUrl,
   aiKey: process.env.ANTHROPIC_API_KEY ?? '',
   aiModel: process.env.AI_MODEL || 'claude-opus-5-6',
 };
